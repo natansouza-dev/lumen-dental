@@ -3,17 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lumen Dental Studio | Family Dentist in Denver, CO</title>
-  <meta name="description" content="Gentle, modern dental care in Denver. Cleanings, whitening, Invisalign-style aligners and emergency visits. Book your appointment online.">
+  <title>Lumen Dental Studio | Calm, Modern Dentist in Denver, CO</title>
+  <meta name="description" content="Calm, modern dental care in downtown Denver. Cleanings, whitening, clear aligners and same-day emergencies. Clear prices and online booking in under a minute.">
   <meta property="og:title" content="Lumen Dental Studio">
-  <meta property="og:description" content="Gentle, modern dental care in Denver. Book online.">
+  <meta property="og:description" content="Calm, modern dentistry in downtown Denver. Book online in under a minute.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#0f3d3e">
+  <meta name="theme-color" content="#0b1f2a">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dentist",
+    "name": "Lumen Dental Studio",
+    "address": { "@type": "PostalAddress", "addressLocality": "Denver", "addressRegion": "CO", "addressCountry": "US" },
+    "telephone": "+1-303-555-0187",
+    "openingHours": ["Mo-Th 08:00-19:00", "Fr 08:00-15:00"]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -21,55 +31,71 @@
   <header class="site-header">
     <nav class="nav container" aria-label="Main">
       <a href="#" class="logo" aria-label="Lumen Dental Studio, home">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 4c-4 0-6 3-6 7 0 5 2 8 3 13 .5 3 1.5 4 3 4s2-2 2.5-5c.4-2 1.3-3 3.5-3s3.1 1 3.5 3c.5 3 1 5 2.5 5s2.5-1 3-4c1-5 3-8 3-13 0-4-2-7-6-7-2.5 0-3.6 1.2-6 1.2S12.5 4 10 4z" fill="currentColor"/></svg>
-        <span>Lumen <b>Dental</b></span>
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35"/>
+          <path d="M11.2 8.5c-2.8 0-4.2 2.1-4.2 4.8 0 3.4 1.4 5.5 2 8.9.4 2 1 2.8 2 2.8s1.4-1.4 1.8-3.4c.3-1.4.9-2 2.4-2s2.1.6 2.4 2c.4 2 .8 3.4 1.8 3.4s1.6-.8 2-2.8c.6-3.4 2-5.5 2-8.9 0-2.7-1.4-4.8-4.2-4.8-1.8 0-2.5.8-4 .8s-2.2-.8-4-.8z" fill="currentColor"/>
+        </svg>
+        <span>Lumen<em>Dental Studio</em></span>
       </a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links"><span class="sr-only">Open menu</span><span></span><span></span></button>
       <ul class="nav-links" id="nav-links">
-        <li><a href="#services">Services</a></li>
-        <li><a href="#first-visit">First visit</a></li>
+        <li><a href="#services">Treatments</a></li>
+        <li><a href="#portal">Patient app</a></li>
         <li><a href="#team">Team</a></li>
+        <li><a href="#reviews">Reviews</a></li>
         <li><a href="#faq">FAQ</a></li>
-        <li><a href="#book" class="btn btn-small">Book online</a></li>
+        <li><a href="#book" class="btn btn-small">Book a visit</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="main">
     <!-- Hero -->
-    <section class="hero container">
-      <div class="hero-copy">
-        <p class="pill"><span class="dot"></span> Accepting new patients in Denver</p>
-        <h1>Dental care that doesn't feel like a <span class="mark">chore</span>.</h1>
-        <p class="lead">Gentle cleanings, honest advice and clear prices. We explain everything before we start, and we never rush you out of the chair.</p>
-        <div class="hero-actions">
-          <a href="#book" class="btn">Book an appointment</a>
-          <a href="tel:+13035550187" class="btn btn-ghost">(303) 555-0187</a>
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="pill"><span class="dot" aria-hidden="true"></span> Accepting new patients &middot; Downtown Denver</p>
+          <h1>Calm, modern dentistry. <em>Finally.</em></h1>
+          <p class="lead">Gentle care, honest advice and prices you see before we start. Book in under a minute, get reminders by text, and never wait more than ten minutes in our lobby.</p>
+          <div class="hero-actions">
+            <a href="#book" class="btn">Book a visit <span aria-hidden="true">&rarr;</span></a>
+            <a href="tel:+13035550187" class="btn btn-ghost">(303) 555-0187</a>
+          </div>
+          <div class="hero-proof">
+            <div class="avatars" aria-hidden="true"><span style="--h:18">AM</span><span style="--h:200">JL</span><span style="--h:140">RK</span><span style="--h:280">TS</span></div>
+            <p><strong>4.9 <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span></strong><span>from 312 Google reviews</span></p>
+          </div>
         </div>
-        <ul class="hero-trust">
-          <li>Evening hours</li>
-          <li>Most PPO plans</li>
-          <li>Same-day emergencies</li>
-        </ul>
+
+        <!-- Product-style preview: the booking widget the patient actually uses -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="app-card">
+            <div class="app-head">
+              <span class="app-dot"></span><span class="app-dot"></span><span class="app-dot"></span>
+              <span class="app-title">Book a visit</span>
+            </div>
+            <p class="app-label">Checkup &amp; cleaning &middot; 50 min</p>
+            <div class="app-days" id="hero-days"></div>
+            <div class="app-slots">
+              <span>8:00</span><span class="is-off">9:00</span><span class="is-on">10:00</span><span>11:00</span>
+              <span>1:00</span><span class="is-off">2:00</span><span>3:00</span><span>4:00</span>
+            </div>
+            <div class="app-cta">Confirm 10:00 AM</div>
+          </div>
+          <div class="chip chip-next"><span class="chip-ico">&#9719;</span><span><small>Next available</small><strong id="next-slot">Tomorrow, 9:00 AM</strong></span></div>
+          <div class="chip chip-sms"><span class="chip-ico chip-ico--green">&#10003;</span><span><small>Text reminder sent</small><strong>&ldquo;See you tomorrow, Ana!&rdquo;</strong></span></div>
+          <div class="chip chip-price"><small>Cleaning, self-pay</small><strong>$129</strong></div>
+        </div>
       </div>
 
-      <div class="hero-art" aria-hidden="true">
-        <div class="blob"></div>
-        <svg class="tooth" viewBox="0 0 200 220">
-          <path d="M62 18c-26 0-42 20-42 48 0 34 14 56 22 92 4 22 10 44 24 44 13 0 16-18 20-40 3-15 7-24 14-24s11 9 14 24c4 22 7 40 20 40 14 0 20-22 24-44 8-36 22-58 22-92 0-28-16-48-42-48-17 0-25 9-38 9s-21-9-38-9z" fill="#fff" stroke="#0f3d3e" stroke-width="5" stroke-linejoin="round"/>
-          <path d="M58 52c-8 4-13 13-13 24" fill="none" stroke="#7dd3b0" stroke-width="7" stroke-linecap="round"/>
-        </svg>
-        <svg class="spark s1" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
-        <svg class="spark s2" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
-        <svg class="spark s3" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
-        <div class="float-card card-a">
-          <span class="label">Next available</span>
-          <strong id="next-slot">Tomorrow, 9:00 AM</strong>
-        </div>
-        <div class="float-card card-b">
-          <span class="check">&#10003;</span>
-          <span>Cleaning done<br><small>See you in 6 months</small></span>
-        </div>
+      <div class="container">
+        <ul class="trust-bar">
+          <li><strong>12 yrs</strong><span>in downtown Denver</span></li>
+          <li><strong>8 min</strong><span>average wait time</span></li>
+          <li><strong>Same day</strong><span>emergency visits</span></li>
+          <li><strong>Most PPO</strong><span>plans, filed for you</span></li>
+        </ul>
       </div>
     </section>
 
@@ -77,40 +103,92 @@
     <section class="services" id="services">
       <div class="container">
         <div class="section-head reveal">
-          <p class="eyebrow">Services</p>
-          <h2>Everything your smile needs, in one place.</h2>
+          <p class="eyebrow">Treatments</p>
+          <h2>Everything your smile needs, <em>with the price up front.</em></h2>
         </div>
-        <div class="service-grid">
-          <article class="service reveal">
-            <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0m4 0 3 3 5-6"/></svg>
-            <h3>Checkups and cleanings</h3>
-            <p>A full exam, X-rays when needed, and a gentle cleaning. Most visits take under an hour.</p>
+        <div class="bento">
+          <article class="tile tile-lg reveal">
+            <span class="tile-tag">Most booked</span>
+            <h3>Checkup &amp; cleaning</h3>
+            <p>A full exam, digital X-rays only when needed, and a gentle cleaning. Most visits take under an hour.</p>
+            <p class="price">from <strong>$129</strong> <span>or $0 with most PPO plans</span></p>
+            <svg class="tile-art" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-dasharray="4 8" opacity=".35"/><path d="M44 34c-9 0-14 7-14 16 0 11 5 18 7 29 1 7 3 9 7 9s4-5 6-11c1-5 3-7 8-7s7 2 8 7c2 6 3 11 6 11s6-2 7-9c2-11 7-18 7-29 0-9-5-16-14-16-6 0-8 3-14 3s-8-3-14-3z" fill="currentColor" opacity=".9"/></svg>
           </article>
-          <article class="service reveal">
-            <svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M6 6l2 2m8 8 2 2M6 18l2-2m8-8 2-2"/></svg>
+          <article class="tile reveal">
             <h3>Teeth whitening</h3>
-            <p>In-office whitening in one visit, or custom trays to use at home on your schedule.</p>
+            <p>In-office in one visit, or custom trays to use at home.</p>
+            <p class="price">from <strong>$349</strong></p>
           </article>
-          <article class="service reveal">
-            <svg viewBox="0 0 24 24"><path d="M3 9c3-3 15-3 18 0M3 15c3 3 15 3 18 0M7 9v6m5-7v8m5-7v6"/></svg>
+          <article class="tile reveal">
             <h3>Clear aligners</h3>
-            <p>Straighter teeth without metal braces. We'll tell you honestly if you're a good fit.</p>
+            <p>Straighter teeth, no metal. We tell you honestly if you're a good fit.</p>
+            <p class="price">free <strong>consult</strong></p>
           </article>
-          <article class="service reveal">
-            <svg viewBox="0 0 24 24"><path d="M12 2c3 4 6 6 6 11a6 6 0 0 1-12 0c0-5 3-7 6-11z"/></svg>
-            <h3>Fillings and crowns</h3>
-            <p>Tooth-colored fillings and same-week crowns that look and feel natural.</p>
+          <article class="tile reveal">
+            <h3>Fillings &amp; crowns</h3>
+            <p>Tooth-colored fillings and same-week crowns that look natural.</p>
+            <p class="price">from <strong>$165</strong></p>
           </article>
-          <article class="service reveal">
-            <svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>
+          <article class="tile tile-dark reveal">
             <h3>Emergency visits</h3>
-            <p>Broken tooth or sudden pain? Call before noon and we'll do our best to see you today.</p>
+            <p>Broken tooth or sudden pain? Call before noon and we'll see you today.</p>
+            <a class="tile-link" href="tel:+13035550187">Call now <span aria-hidden="true">&rarr;</span></a>
           </article>
-          <article class="service reveal">
-            <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>
+          <article class="tile reveal">
             <h3>Kids' dentistry</h3>
-            <p>Friendly first visits for kids from age 3, with lots of patience and zero lectures.</p>
+            <p>Friendly first visits from age 3. Lots of patience, zero lectures.</p>
+            <p class="price">from <strong>$89</strong></p>
           </article>
+          <article class="tile tile-wide reveal">
+            <div>
+              <h3>No insurance? Join the Lumen membership.</h3>
+              <p>Two cleanings, two exams and all routine X-rays every year, plus 15% off any treatment.</p>
+            </div>
+            <p class="price"><strong>$29</strong>/ month</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Patient app -->
+    <section class="portal" id="portal">
+      <div class="container portal-grid">
+        <div class="portal-copy reveal">
+          <p class="eyebrow eyebrow-light">The Lumen patient app</p>
+          <h2>Your whole treatment, <em>in your pocket.</em></h2>
+          <p>No paper forms, no phone tag. Everything about your care lives in one simple place, and your phone reminds you before every visit.</p>
+          <ul class="feature-list">
+            <li><strong>Book, move or cancel</strong> in two taps, any time of day.</li>
+            <li><strong>Text and email reminders</strong> the day before, so you never miss a visit.</li>
+            <li><strong>Your treatment plan</strong> with every step and its price, before anything starts.</li>
+            <li><strong>Forms and invoices</strong> signed and paid online. Insurance claims filed for you.</li>
+          </ul>
+        </div>
+
+        <div class="phone reveal" aria-hidden="true">
+          <div class="phone-screen">
+            <div class="ph-top"><span>9:41</span><span class="ph-notch"></span><span>&#9679;&#9679;&#9679;</span></div>
+            <p class="ph-hello">Hi, Ana</p>
+            <div class="ph-card ph-next">
+              <small>Next visit</small>
+              <strong>Tue, Dec 8 &middot; 10:00 AM</strong>
+              <span>Checkup &amp; cleaning with Dr. Reyes</span>
+              <div class="ph-actions"><span>Reschedule</span><span class="on">Add to calendar</span></div>
+            </div>
+            <div class="ph-card">
+              <div class="ph-row"><small>Treatment plan</small><small class="ph-pct">2 of 3 done</small></div>
+              <div class="ph-bar"><span style="width:66%"></span></div>
+              <ul class="ph-steps">
+                <li class="done">Exam &amp; X-rays</li>
+                <li class="done">Filling, lower left</li>
+                <li>Whitening <em>$349</em></li>
+              </ul>
+            </div>
+            <div class="ph-card ph-msg">
+              <span class="ph-avatar">LD</span>
+              <span><strong>Lumen Dental</strong> Reminder: see you tomorrow at 10:00. Reply C to confirm.</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -119,13 +197,13 @@
     <section class="first-visit container" id="first-visit">
       <div class="section-head reveal">
         <p class="eyebrow">Your first visit</p>
-        <h2>No surprises. Here's exactly what happens.</h2>
+        <h2>No surprises. <em>Here's exactly what happens.</em></h2>
       </div>
-      <ol class="steps">
-        <li class="reveal"><span class="num">1</span><h3>Book online</h3><p>Pick a time that works for you. It takes about a minute.</p></li>
-        <li class="reveal"><span class="num">2</span><h3>Quick checkup</h3><p>We look, we listen, and we take X-rays only if they're needed.</p></li>
-        <li class="reveal"><span class="num">3</span><h3>Clear plan</h3><p>You get a written plan with prices before any treatment starts.</p></li>
-        <li class="reveal"><span class="num">4</span><h3>Easy follow-up</h3><p>We send reminders by text, so you never have to remember.</p></li>
+      <ol class="timeline">
+        <li class="reveal"><span class="num">01</span><h3>Book online</h3><p>Pick a time that works for you. It takes about a minute.</p></li>
+        <li class="reveal"><span class="num">02</span><h3>Quick checkup</h3><p>We look, we listen, and take X-rays only if they're needed.</p></li>
+        <li class="reveal"><span class="num">03</span><h3>Clear plan</h3><p>A written plan with prices, in your app, before any treatment.</p></li>
+        <li class="reveal"><span class="num">04</span><h3>Easy follow-up</h3><p>Reminders by text, so you never have to remember.</p></li>
       </ol>
     </section>
 
@@ -134,73 +212,118 @@
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">The team</p>
-          <h2>Small team. Same faces every visit.</h2>
+          <h2>Small team. <em>Same faces every visit.</em></h2>
         </div>
         <div class="team-grid">
-          <article class="member reveal"><div class="avatar" style="--hue: 160">SR</div><h3>Dr. Sarah Reyes</h3><p>General dentist</p></article>
-          <article class="member reveal"><div class="avatar" style="--hue: 200">MC</div><h3>Dr. Michael Chen</h3><p>Aligners and cosmetic</p></article>
-          <article class="member reveal"><div class="avatar" style="--hue: 30">JP</div><h3>Jenna Park</h3><p>Dental hygienist</p></article>
+          <article class="member reveal">
+            <div class="portrait" style="--h1:168;--h2:196"><span>SR</span></div>
+            <h3>Dr. Sarah Reyes</h3>
+            <p class="role">General dentist &middot; DDS</p>
+            <p>Founded Lumen in 2014. Known for explaining everything twice and never rushing.</p>
+          </article>
+          <article class="member reveal">
+            <div class="portrait" style="--h1:205;--h2:235"><span>MC</span></div>
+            <h3>Dr. Michael Chen</h3>
+            <p class="role">Aligners &amp; cosmetic &middot; DMD</p>
+            <p>Has planned over 600 aligner cases. Will tell you when you don't need them.</p>
+          </article>
+          <article class="member reveal">
+            <div class="portrait" style="--h1:28;--h2:350"><span>JP</span></div>
+            <h3>Jenna Park</h3>
+            <p class="role">Dental hygienist &middot; RDH</p>
+            <p>The gentlest cleanings in Denver, according to our reviews. And to her mom.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="reviews" id="reviews">
+      <div class="container">
+        <div class="section-head section-head--row reveal">
+          <div>
+            <p class="eyebrow">Reviews</p>
+            <h2>What patients say <em>after the chair.</em></h2>
+          </div>
+          <p class="score"><strong>4.9</strong><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>312 Google reviews</span></p>
+        </div>
+        <div class="review-grid">
+          <figure class="review reveal">
+            <blockquote>&ldquo;I hadn't been to a dentist in six years because of anxiety. They went slow, explained every step, and I actually booked my next cleaning before leaving.&rdquo;</blockquote>
+            <figcaption><span class="r-av" style="--h:18">AM</span><span><strong>Alicia M.</strong><small>Patient since 2023</small></span></figcaption>
+          </figure>
+          <figure class="review reveal">
+            <blockquote>&ldquo;Booked online at 11 PM, got a text reminder the next day, and was in and out in 45 minutes. The price was exactly what the app said.&rdquo;</blockquote>
+            <figcaption><span class="r-av" style="--h:200">JL</span><span><strong>James L.</strong><small>Patient since 2021</small></span></figcaption>
+          </figure>
+          <figure class="review reveal">
+            <blockquote>&ldquo;Cracked a tooth on a Monday morning, called at 9 and had a temporary crown by lunch. Can't recommend them enough.&rdquo;</blockquote>
+            <figcaption><span class="r-av" style="--h:140">RK</span><span><strong>Rachel K.</strong><small>Patient since 2019</small></span></figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
     <!-- Booking -->
-    <section class="book container" id="book">
-      <div class="book-card reveal">
-        <div class="book-copy">
-          <p class="eyebrow">Book online</p>
-          <h2>Pick a time. We'll handle the rest.</h2>
-          <p>Choose a service and a day. We'll send a confirmation by email and a reminder by text the day before.</p>
-          <ul class="hours-list">
-            <li><span>Mon to Thu</span><span>8 AM to 7 PM</span></li>
-            <li><span>Friday</span><span>8 AM to 3 PM</span></li>
-            <li><span>Weekends</span><span>Closed</span></li>
-          </ul>
+    <section class="book" id="book">
+      <div class="container">
+        <div class="book-card reveal">
+          <div class="book-copy">
+            <p class="eyebrow eyebrow-light">Book online</p>
+            <h2>Pick a time. <em>We'll handle the rest.</em></h2>
+            <p>Choose a treatment and a time. You'll get a confirmation by email and a text reminder the day before.</p>
+            <ul class="hours-list">
+              <li><span>Mon to Thu</span><span>8 AM &ndash; 7 PM</span></li>
+              <li><span>Friday</span><span>8 AM &ndash; 3 PM</span></li>
+              <li><span>Weekends</span><span>Closed</span></li>
+            </ul>
+            <p class="book-note">Prefer to talk? Call <a href="tel:+13035550187">(303) 555-0187</a></p>
+          </div>
+
+          <form id="book-form" class="book-form" novalidate>
+            <div class="field">
+              <label for="service">Treatment</label>
+              <select id="service" name="service" required>
+                <option value="">Choose a treatment</option>
+                <option>Checkup and cleaning</option>
+                <option>Teeth whitening</option>
+                <option>Clear aligners consultation</option>
+                <option>Filling or crown</option>
+                <option>Emergency visit</option>
+                <option>Kids' checkup</option>
+              </select>
+              <p class="error" aria-live="polite"></p>
+            </div>
+
+            <fieldset class="field" id="day-field">
+              <legend>Day</legend>
+              <div class="days" id="days"></div>
+              <p class="error" aria-live="polite"></p>
+            </fieldset>
+
+            <fieldset class="field" id="time-field">
+              <legend>Time</legend>
+              <div class="slots" id="slots"><p class="hint">Choose a day to see open times.</p></div>
+              <p class="error" aria-live="polite"></p>
+            </fieldset>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="fullname">Full name</label>
+                <input id="fullname" name="fullname" type="text" autocomplete="name" required>
+                <p class="error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="phone">Mobile phone</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(303) 555-0100" required>
+                <p class="error" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-full">Confirm appointment</button>
+            <div class="form-success" role="status" tabindex="-1" hidden></div>
+          </form>
         </div>
-
-        <form id="book-form" class="book-form" novalidate>
-          <div class="field">
-            <label for="service">Service</label>
-            <select id="service" name="service" required>
-              <option value="">Choose a service</option>
-              <option>Checkup and cleaning</option>
-              <option>Teeth whitening</option>
-              <option>Clear aligners consultation</option>
-              <option>Filling or crown</option>
-              <option>Emergency visit</option>
-              <option>Kids' checkup</option>
-            </select>
-            <p class="error" aria-live="polite"></p>
-          </div>
-
-          <div class="field">
-            <label for="date">Date</label>
-            <input id="date" name="date" type="date" required>
-            <p class="error" aria-live="polite"></p>
-          </div>
-
-          <fieldset class="field">
-            <legend>Time</legend>
-            <div class="slots" id="slots"><p class="hint">Choose a date to see open times.</p></div>
-            <p class="error" aria-live="polite"></p>
-          </fieldset>
-
-          <div class="field-row">
-            <div class="field">
-              <label for="fullname">Full name</label>
-              <input id="fullname" name="fullname" type="text" autocomplete="name" required>
-              <p class="error" aria-live="polite"></p>
-            </div>
-            <div class="field">
-              <label for="phone">Phone</label>
-              <input id="phone" name="phone" type="tel" autocomplete="tel" required>
-              <p class="error" aria-live="polite"></p>
-            </div>
-          </div>
-
-          <button type="submit" class="btn btn-full">Confirm appointment</button>
-          <div class="form-success" role="status" hidden></div>
-        </form>
       </div>
     </section>
 
@@ -208,35 +331,38 @@
     <section class="faq container" id="faq">
       <div class="section-head reveal">
         <p class="eyebrow">FAQ</p>
-        <h2>Questions we hear a lot</h2>
+        <h2>Questions we <em>hear a lot.</em></h2>
       </div>
       <div class="faq-list">
         <details class="reveal"><summary>Do you take my insurance?</summary><p>We work with most PPO dental plans and file the claim for you. Send us your plan name and we'll check your coverage before your visit.</p></details>
-        <details class="reveal"><summary>What if I don't have insurance?</summary><p>We offer clear self-pay prices and a yearly membership plan that covers two cleanings, exams and X-rays.</p></details>
+        <details class="reveal"><summary>What if I don't have insurance?</summary><p>Every treatment has a clear self-pay price, shown on this page and in your app. We also offer a yearly membership that covers two cleanings, exams and X-rays.</p></details>
         <details class="reveal"><summary>I'm nervous about the dentist. Can you help?</summary><p>Absolutely. Tell us when you book. We'll go slower, explain each step, and you can ask us to stop at any time.</p></details>
-        <details class="reveal"><summary>How do I cancel or move my appointment?</summary><p>Reply to your reminder text or give us a call. Please let us know at least 24 hours before.</p></details>
+        <details class="reveal"><summary>How do I cancel or move my appointment?</summary><p>In the patient app, by replying to your reminder text, or with a quick call. Please let us know at least 24 hours before.</p></details>
       </div>
     </section>
 
     <!-- Contact -->
-    <section class="contact container">
-      <div class="contact-info reveal">
-        <h2>Come say hi.</h2>
-        <address>Downtown Denver, CO</address>
-        <p><a href="tel:+13035550187">(303) 555-0187</a><br><a href="mailto:hello@example.com">hello@example.com</a></p>
-        <p class="parking">Free parking behind the building.</p>
-      </div>
-      <div class="map reveal">
-        <iframe title="Map of downtown Denver, Colorado" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="https://www.google.com/maps?q=Downtown+Denver,+CO&amp;output=embed"></iframe>
+    <section class="contact">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <p class="eyebrow">Visit us</p>
+          <h2>Come <em>say hi.</em></h2>
+          <address>Downtown Denver, CO</address>
+          <p class="contact-links"><a href="tel:+13035550187">(303) 555-0187</a><a href="mailto:hello@example.com">hello@example.com</a></p>
+          <p class="parking">Free parking behind the building. Step-free entrance.</p>
+        </div>
+        <div class="map reveal">
+          <iframe title="Map of downtown Denver, Colorado" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Downtown+Denver,+CO&amp;output=embed"></iframe>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span class="logo small">Lumen <b>Dental</b></span>
-      <p>Concept project designed and built by <a href="https://github.com/natansouza-dev">Natan Souza</a>. Lumen Dental Studio, its team and contact details are fictional.</p>
+      <span class="logo logo-footer">Lumen<em>Dental Studio</em></span>
+      <p>Concept project designed and built by <a href="https://natansouza-dev.github.io/">Natan Souza</a>. Lumen Dental Studio, its team, reviews and contact details are fictional.</p>
     </div>
   </footer>
 

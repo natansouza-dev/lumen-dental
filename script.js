@@ -1,22 +1,18 @@
 // Lumen Dental Studio - dependency-free interactions.
 
 (() => {
-  // Mobile navigation
+  // ---- Mobile navigation ---------------------------------------------------
   const toggle = document.querySelector(".nav-toggle");
   const links = document.getElementById("nav-links");
-  toggle.addEventListener("click", () => {
-    const open = toggle.getAttribute("aria-expanded") === "true";
-    toggle.setAttribute("aria-expanded", String(!open));
-    links.classList.toggle("open", !open);
-  });
-  links.addEventListener("click", (e) => {
-    if (e.target.closest("a")) {
-      toggle.setAttribute("aria-expanded", "false");
-      links.classList.remove("open");
-    }
-  });
+  const setMenu = (open) => {
+    toggle.setAttribute("aria-expanded", String(open));
+    links.classList.toggle("open", open);
+  };
+  toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+  links.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 
-  // Reveal on scroll
+  // ---- Reveal on scroll ----------------------------------------------------
   const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
@@ -27,91 +23,97 @@
   }, { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
-  // ---- Booking ------------------------------------------------------------
-  // Opening hours per weekday (0 = Sunday). Null means closed.
+  // ---- Schedule ------------------------------------------------------------
+  // Opening hours per weekday (0 = Sunday). Missing means closed.
   const HOURS = { 1: [8, 19], 2: [8, 19], 3: [8, 19], 4: [8, 19], 5: [8, 15] };
+  const LUNCH_HOUR = 12;
+  const DAYS_SHOWN = 10;
 
-  const toISO = (d) => {
-    const pad = (n) => String(n).padStart(2, "0");
-    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-  };
+  const pad = (n) => String(n).padStart(2, "0");
+  const toISO = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const fromISO = (iso) => new Date(`${iso}T00:00`);
   const formatTime = (h) => `${h % 12 || 12}:00 ${h < 12 ? "AM" : "PM"}`;
+  const weekday = (d) => d.toLocaleDateString("en-US", { weekday: "short" });
 
   // Pseudo-random but stable "booked" slots, so the demo looks realistic.
   const isBooked = (iso, hour) => {
     const seed = [...iso].reduce((a, c) => a + c.charCodeAt(0), 0) + hour * 7;
-    return seed % 5 === 0;
+    return seed % 4 === 0;
   };
 
   const slotsFor = (iso) => {
-    const date = new Date(`${iso}T00:00`);
-    const hours = HOURS[date.getDay()];
+    const hours = HOURS[fromISO(iso).getDay()];
     if (!hours) return [];
     const list = [];
     for (let h = hours[0]; h < hours[1]; h++) {
-      if (h === 12) continue; // lunch break
-      list.push({ hour: h, booked: isBooked(iso, h) });
+      if (h !== LUNCH_HOUR) list.push({ hour: h, booked: isBooked(iso, h) });
     }
     return list;
   };
 
-  // "Next available" badge in the hero
+  // Next open days, starting tomorrow and skipping closed days.
+  const today = new Date();
+  const openDays = [];
+  for (let i = 1; openDays.length < DAYS_SHOWN && i < 30; i++) {
+    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+    if (HOURS[d.getDay()]) openDays.push({ date: d, offset: i });
+  }
+
+  // Hero: "Next available" chip and the decorative mini calendar.
   const nextSlot = document.getElementById("next-slot");
-  const now = new Date();
-  for (let i = 1; i < 14; i++) {
-    const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
-    const free = slotsFor(toISO(day)).find((s) => !s.booked);
+  for (const { date, offset } of openDays) {
+    const free = slotsFor(toISO(date)).find((s) => !s.booked);
     if (free) {
-      const label = i === 1 ? "Tomorrow" : day.toLocaleDateString("en-US", { weekday: "long" });
+      const label = offset === 1 ? "Tomorrow" : date.toLocaleDateString("en-US", { weekday: "long" });
       nextSlot.textContent = `${label}, ${formatTime(free.hour)}`;
       break;
     }
   }
+  const heroDays = document.getElementById("hero-days");
+  heroDays.innerHTML = openDays.slice(0, 5).map(({ date }, i) =>
+    `<span class="${i === 1 ? "is-on" : ""}">${weekday(date)}<b>${date.getDate()}</b></span>`).join("");
 
+  // ---- Booking form --------------------------------------------------------
   const form = document.getElementById("book-form");
-  const dateInput = form.date;
+  const daysBox = document.getElementById("days");
   const slotsBox = document.getElementById("slots");
-  const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-  dateInput.min = toISO(tomorrow);
+  const success = form.querySelector(".form-success");
+
+  daysBox.innerHTML = openDays.map(({ date }) => {
+    const iso = toISO(date);
+    const full = date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+    return `<label class="day"><input type="radio" name="day" value="${iso}" aria-label="${full}">` +
+      `<span aria-hidden="true">${weekday(date)}<b>${date.getDate()}</b></span></label>`;
+  }).join("");
+
+  const selectedDay = () => form.querySelector('input[name="day"]:checked')?.value || "";
 
   const renderSlots = () => {
-    const iso = dateInput.value;
-    slotsBox.innerHTML = "";
+    const iso = selectedDay();
     if (!iso) {
-      slotsBox.innerHTML = '<p class="hint">Choose a date to see open times.</p>';
+      slotsBox.innerHTML = '<p class="hint">Choose a day to see open times.</p>';
       return;
     }
-    const slots = slotsFor(iso);
-    if (!slots.length) {
-      slotsBox.innerHTML = '<p class="hint">We\'re closed on weekends. Please pick a weekday.</p>';
-      return;
-    }
-    slots.forEach(({ hour, booked }) => {
-      const label = document.createElement("label");
-      label.className = "slot";
-      label.innerHTML = `<input type="radio" name="time" value="${formatTime(hour)}" ${booked ? "disabled" : ""}>
-        <span>${formatTime(hour)}${booked ? '<span class="sr-only"> (booked)</span>' : ""}</span>`;
-      slotsBox.appendChild(label);
-    });
+    slotsBox.innerHTML = slotsFor(iso).map(({ hour, booked }) =>
+      `<label class="slot"><input type="radio" name="time" value="${formatTime(hour)}"${booked ? " disabled" : ""}>` +
+      `<span>${formatTime(hour)}${booked ? '<span class="sr-only"> (booked)</span>' : ""}</span></label>`).join("");
   };
-  dateInput.addEventListener("change", renderSlots);
+  daysBox.addEventListener("change", () => {
+    renderSlots();
+    setError(daysBox, "");
+  });
 
-  const setError = (el, message) => {
+  function setError(el, message) {
     const field = el.closest(".field");
     field.querySelector(".error").textContent = message;
-    if (el.setAttribute) el.setAttribute("aria-invalid", message ? "true" : "false");
+    const target = el.matches("input, select") ? el : field.querySelector("input");
+    if (target) target.setAttribute("aria-invalid", message ? "true" : "false");
     return !message;
-  };
+  }
 
   const checks = [
-    () => setError(form.service, form.service.value ? "" : "Please choose a service."),
-    () => {
-      const v = dateInput.value;
-      if (!v) return setError(dateInput, "Please choose a date.");
-      if (v < dateInput.min) return setError(dateInput, "Please choose a date from tomorrow on.");
-      if (!slotsFor(v).length) return setError(dateInput, "We're closed that day.");
-      return setError(dateInput, "");
-    },
+    () => setError(form.service, form.service.value ? "" : "Please choose a treatment."),
+    () => setError(daysBox, selectedDay() ? "" : "Please choose a day."),
     () => setError(slotsBox, form.querySelector('input[name="time"]:checked') ? "" : "Please pick a time."),
     () => setError(form.fullname, form.fullname.value.trim().length >= 2 ? "" : "Please enter your full name."),
     () => setError(form.phone, form.phone.value.replace(/\D/g, "").length >= 10 ? "" : "Please enter a phone number with area code."),
@@ -126,10 +128,11 @@
       return;
     }
     const time = form.querySelector('input[name="time"]:checked').value;
-    const day = new Date(`${dateInput.value}T00:00`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
-    const success = form.querySelector(".form-success");
-    success.textContent = `You're booked, ${form.fullname.value.trim().split(" ")[0]}! ${form.service.value} on ${day} at ${time}. We'll text you a reminder the day before.`;
+    const day = fromISO(selectedDay()).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+    const firstName = form.fullname.value.trim().split(" ")[0];
+    success.textContent = `You're booked, ${firstName}! ${form.service.value} on ${day} at ${time}. We'll text you a reminder the day before.`;
     success.hidden = false;
+    success.focus();
     form.reset();
     form.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
     renderSlots();
